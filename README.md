@@ -1,6 +1,6 @@
 # k-ffi-loader
 
-K1025 · 动态库加载 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1025 · 动态库加载 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 动态库符号加载器模型，校验库句柄装载状态与符号哈希匹配，拒绝已卸载库句柄查找。
 
@@ -11,7 +11,7 @@ K1025 · 动态库加载 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ffi_loader;`：
 
 ```sh
-k add kense-labs/k-ffi-loader --version "^0.1.0"
+k add kense-labs/k-ffi-loader --version "^0.1.1"
 k lock
 k audit
 ```
