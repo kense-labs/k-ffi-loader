@@ -1,4 +1,4 @@
-namespace core;
+namespace ffi_loader_core;
 
 import std;
 
