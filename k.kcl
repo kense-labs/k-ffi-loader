@@ -1,6 +1,6 @@
 package {
     name = "ffi_loader"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1025 K 动态库加载 (系统互操作 / 跨语言互操作)"
