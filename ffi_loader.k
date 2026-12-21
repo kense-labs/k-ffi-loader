@@ -16,28 +16,28 @@ struct SymbolRef {
     addr: i64  = 0,
 }
 
-fn loader_diagnostic(rc: i64) -> const u8[:] {
+inline fn loader_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "library not loaded or empty symbol name"; }
     return "symbol not found in loaded library";
 }
 
-fn bind_symbol(lib: DynLib&, name: const u8[:], addr: i64) -> bool {
+inline fn bind_symbol(lib: DynLib&, name: const u8[:], addr: i64) -> bool {
     if !lib.loaded || name.len == 0 || addr <= 0 || lib.count >= 8 { return false; }
-    lib.hashes[lib.count] = ffi_loader_core::fnv_hash(name);
-    lib.addrs[lib.count] = addr;
+    lib.hashes[(lib.count) & 7] = ffi_loader_core::fnv_hash(name);
+    lib.addrs[(lib.count) & 7] = addr;
     lib.count += 1;
     return true;
 }
 
-fn lookup_symbol(lib: const DynLib&, name: const u8[:]) -> SymbolRef {
+inline fn lookup_symbol(lib: const DynLib&, name: const u8[:]) -> SymbolRef {
     if !lib.loaded || name.len == 0 {
         return SymbolRef { ok: false, rc: 1, addr: 0 };
     }
     let h = ffi_loader_core::fnv_hash(name);
     for i in 0..lib.count {
-        if lib.hashes[i] == h {
-            return SymbolRef { ok: true, rc: 0, addr: lib.addrs[i] };
+        if lib.hashes[(i) & 7] == h {
+            return SymbolRef { ok: true, rc: 0, addr: lib.addrs[(i) & 7] };
         }
     }
     return SymbolRef { ok: false, rc: 2, addr: 0 };
